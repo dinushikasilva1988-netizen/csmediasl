@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSMEDIA | Next-Gen Real Estate Photo Post-Processing</title>
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --bg-card: #111622;
+      --bg-card-hover: #171e2e;
+      --border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-secondary: #818cf8;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation & Brand Logo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px var(--accent-glow));
+    }
+
+    .brand-text span {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #334155;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+
+    .metric span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Pipeline Panel */
+    .pipeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-bottom: 10px;
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .step-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      font-family: monospace;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Interactive Before/After Slider */
+    .compare-box {
+      position: relative;
+      max-width: 900px;
+      height: 460px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      user-select: none;
+      background: #0f172a;
+    }
+
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .compare-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .compare-raw {
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #090b10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .compare-tag {
+      position: absolute;
+      bottom: 16px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(9, 11, 16, 0.78);
+      border: 1px solid var(--border);
+      z-index: 5;
+    }
+
+    .tag-left { left: 16px; color: #f87171; }
+    .tag-right { right: 16px; color: var(--success); }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 10;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .service-price {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .service-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Live Project Estimator */
+    .estimator-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .est-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .est-row:last-child {
+      border-bottom: none;
+    }
+
+    .est-info strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .est-info span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-box input {
+      width: 72px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group select,
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .form-group input[readonly] {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-muted);
+      border-style: dashed;
+      cursor: not-allowed;
+      user-select: all;
+    }
+
+    .total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 16px;
+    }
+
+    .total-bar strong {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    /* Auto Receipt Card */
+    .receipt-card {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .receipt-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .receipt-meta {
+      font-family: monospace;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .receipt-meta strong {
+      color: var(--accent);
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .receipt-table th,
+    .receipt-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .receipt-table th {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .receipt-table td:last-child,
+    .receipt-table th:last-child {
+      text-align: right;
+    }
+
+    .receipt-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 12px;
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .estimator-wrap {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .compare-box {
+        height: 320px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      header,
+      .hero,
+      #compare,
+      #services,
+      .estimator-wrap,
+      .section-head,
+      .receipt-actions,
+      footer {
+        display: none !important;
+      }
+      section {
+        border: none;
+        padding: 0;
+      }
+      .receipt-card {
+        margin: 0;
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+      }
+      .receipt-meta,
+      .receipt-table th {
+        color: #475569;
+      }
+      .receipt-meta strong {
+        color: #0284c7;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <!-- Custom CSMEDIA Vector Logo -->
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CSMEDIA Logo">
+          <defs>
+            <linearGradient id="csmGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#6366F1"/>
+            </linearGradient>
+            <linearGradient id="csmInner" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="100%" stop-color="#818CF8"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer Aperture Frame -->
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#0F172A" stroke="url(#csmGrad)" stroke-width="3"/>
+          <!-- Architectural Roofline & Camera Shutter Blades -->
+          <path d="M16 32L32 18L48 32" stroke="url(#csmGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Stylized C + Aperture Ring -->
+          <path d="M39 27.5C37.2 25.4 34.7 24 32 24C26.5 24 22 28.5 22 34C22 39.5 26.5 44 32 44C34.9 44 37.5 42.7 39.3 40.7" stroke="url(#csmInner)" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Precision Pixel Diamond -->
+          <rect x="33" y="31" width="6" height="6" rx="1.5" transform="rotate(45 36 34)" fill="#38BDF8"/>
+        </svg>
+        <div class="brand-text">CS<span>MEDIA</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#compare">Live Compare</a>
+        <a href="#services">AI + Pro Services</a>
+        <a href="#estimator" class="btn btn-primary">Launch Estimator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="container hero" style="border-top: none;">
+      <div>
+        <div class="badge"><span class="dot"></span> AI + Master Retouchers Online &bull; 12–24h Delivery</div>
+        <h1>Next-Gen Real Estate Photo Editing Engine</h1>
+        <p>Precision HDR exposure fusion, neural sky replacement, perspective alignment, and photorealistic 3D virtual staging built for high-volume property studios.</p>
+        <div class="hero-actions">
+          <a href="#estimator" class="btn btn-primary">Start Instant Estimate &rarr;</a>
+          <a href="#compare" class="btn btn-outline">Test Interactive Slider</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>12–24h</strong><span>Cloud Turnaround</span></div>
+          <div class="metric"><strong>99.8%</strong><span>Color Accuracy</span></div>
+          <div class="metric"><strong>$0.50+</strong><span>Pay-As-You-Go</span></div>
+        </div>
+      </div>
+
+      <div class="pipeline-card">
+        <div class="pipeline-header">
+          <span>PIPELINE // CSMEDIA_BATCH_04.RAW</span>
+          <span>ACTIVE</span>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <span class="step-num">01</span>
+            <div>
+              <div class="step-title">5-Bracket HDR Fusion</div>
+              <div class="step-sub">Window highlights &amp; shadow recovery</div>
+            </div>
+          </div>
+          <span class="status-pill">PROCESSED</span>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <span class="step-num">02</span>
+            <div>
+              <div class="step-title">Vertical Lens Geometry</div>
+              <div class="step-sub">Auto-perspective &amp; distortion lock</div>
+            </div>
+          </div>
+          <span class="status-pill">ALIGNED</span>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <span class="step-num">03</span>
+            <div>
+              <div class="step-title">Sky &amp; Twilight Relighting</div>
+              <div class="step-sub">Dynamic golden-hour ambient glow</div>
+            </div>
+          </div>
+          <span class="status-pill">RENDERED</span>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <span class="step-num">04</span>
+            <div>
+              <div class="step-title">MLS + 4K Print Export</div>
+              <div class="step-sub">Color-calibrated sRGB delivery</div>
+            </div>
+          </div>
+          <span class="status-pill">READY</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Before & After Lab -->
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Before &amp; After Lab</h2>
+          <p>Slide across the frame to inspect raw bracketed captures against final CSMEDIA color-graded output.</p>
+        </div>
+
+        <div class="compare-box" id="compareBox">
+          <!-- Master Output Layer (Right / Base) -->
+          <div class="compare-layer">
+            <svg viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="skyMaster" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0ea5e9"/>
+                  <stop offset="60%" stop-color="#7dd3fc"/>
+                  <stop offset="100%" stop-color="#fef3c7"/>
+                </linearGradient>
+                <linearGradient id="poolMaster" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <rect width="900" height="310" fill="url(#skyMaster)"/>
+              <circle cx="720" cy="95" r="36" fill="#fde68a" opacity="0.85"/>
+              <rect y="310" width="900" height="150" fill="#1e293b"/>
+              <!-- Modern Villa Bright Master -->
+              <polygon points="180,290 450,140 720,290" fill="#f8fafc"/>
+              <rect x="210" y="230" width="480" height="110" fill="#ffffff"/>
+              <rect x="245" y="250" width="120" height="75" fill="#fef08a"/>
+              <rect x="390" y="250" width="120" height="75" fill="#fef08a"/>
+              <rect x="535" y="250" width="120" height="75" fill="#fef08a"/>
+              <!-- Lush Lawn & Pool -->
+              <rect y="340" width="900" height="120" fill="#15803d"/>
+              <polygon points="260,365 640,365 710,440 190,440" fill="url(#poolMaster)" stroke="#e2e8f0" stroke-width="4"/>
+            </svg>
+          </div>
+
+          <!-- Raw Input Layer (Left / Clipped) -->
+          <div class="compare-layer compare-raw" id="rawLayer">
+            <svg viewBox="0 0 900 460" preserveAspectRatio="xMidYMid slice">
+              <rect width="900" height="310" fill="#64748b"/>
+              <rect y="310" width="900" height="150" fill="#1e293b"/>
+              <!-- Underexposed Raw Villa -->
+              <polygon points="180,290 450,140 720,290" fill="#94a3b8"/>
+              <rect x="210" y="230" width="480" height="110" fill="#64748b"/>
+              <rect x="245" y="250" width="120" height="75" fill="#334155"/>
+              <rect x="390" y="250" width="120" height="75" fill="#334155"/>
+              <rect x="535" y="250" width="120" height="75" fill="#334155"/>
+              <!-- Dull Lawn & Pool -->
+              <rect y="340" width="900" height="120" fill="#365314"/>
+              <polygon points="260,365 640,365 710,440 190,440" fill="#475569" stroke="#94a3b8" stroke-width="4"/>
+            </svg>
+          </div>
+
+          <div class="compare-divider" id="divider">
+            <div class="compare-handle">&harr;</div>
+          </div>
+          <span class="compare-tag tag-left">RAW INPUT</span>
+          <span class="compare-tag tag-right">CSMEDIA MASTER</span>
+          <input type="range" min="0" max="100" value="50" class="compare-range" id="compareSlider" aria-label="Before and after comparison slider"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Full-Stack Editing Modules</h2>
+          <p>Modular pricing with zero subscriptions—select only the enhancements your shoot requires.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <span class="service-price">$0.65 / photo</span>
+            <h3>HDR Exposure Blending</h3>
+            <p>Multi-bracket fusion with crisp window pulls, natural white balance, and vertical line correction.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-price">$1.50 / photo</span>
+            <h3>Day-to-Dusk Twilight</h3>
+            <p>Photorealistic golden-hour sky replacement with warm interior window glow and exterior landscape lighting.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-price">$12.00 / photo</span>
+            <h3>3D Virtual Staging</h3>
+            <p>Architectural furniture placement in modern, Scandinavian, or luxury styles with true shadow mapping.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-price">$2.00 / photo</span>
+            <h3>Object &amp; Clutter Removal</h3>
+            <p>Clean removal of vehicles, power lines, cords, bins, and personal items without texture artifacts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Project Estimator -->
+    <section id="estimator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Live Project Estimator</h2>
+          <p>Configure your batch quantities and paste your cloud folder link to generate an instant dispatch brief and receipt.</p>
+        </div>
+
+        <div class="estimator-wrap">
+          <div>
+            <div class="est-row">
+              <div class="est-info">
+                <strong>HDR Exposure Blending</strong>
+                <span>$0.65 per image &bull; 5-bracket fusion</span>
+              </div>
+              <div class="qty-box">
+                <input type="number" min="0" value="25" id="qtyHdr" />
+              </div>
+            </div>
+            <div class="est-row">
+              <div class="est-info">
+                <strong>Day-to-Dusk Twilight</strong>
+                <span>$1.50 per image &bull; Sky + window relight</span>
+              </div>
+              <div class="qty-box">
+                <input type="number" min="0" value="3" id="qtyDusk" />
+              </div>
+            </div>
+            <div class="est-row">
+              <div class="est-info">
+                <strong>3D Virtual Staging</strong>
+                <span>$12.00 per image &bull; Full room furnishing</span>
+              </div>
+              <div class="qty-box">
+                <input type="number" min="0" value="1" id="qtyStage" />
+              </div>
+            </div>
+            <div class="est-row">
+              <div class="est-info">
+                <strong>Object &amp; Clutter Removal</strong>
+                <span>$2.00 per image &bull; Clean-plate retouch</span>
+              </div>
+              <div class="qty-box">
+                <input type="number" min="0" value="2" id="qtyClean" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-group">
+              <label for="prioritySelect">Processing Priority</label>
+              <select id="prioritySelect">
+                <option value="1">Standard Queue (24 Hours) — 1.0x</option>
+                <option value="1.25">Priority Rush (12 Hours) — +25%</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="uploadEmail">Upload Email (Locked)</label>
+              <input type="email" id="uploadEmail" value="avanroyan@gmail.com" readonly aria-readonly="true" />
+            </div>
+            <div class="form-group">
+              <label for="clientContact">Client Contact / WhatsApp (Optional)</label>
+              <input type="text" id="clientContact" placeholder="client@example.com or +94..." />
+            </div>
+            <div class="form-group">
+              <label for="folderUrl">Cloud RAW Folder (Google Drive / Dropbox)</label>
+              <input type="url" id="folderUrl" placeholder="https://drive.google.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="notesInput">Color &amp; Retouching Specs</label>
+              <textarea id="notesInput" rows="2" placeholder="Natural warm tones, crisp window views..."></textarea>
+            </div>
+
+            <div class="total-bar">
+              <span>Batch Estimate</span>
+              <strong id="totalDisplay">$36.75</strong>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="width: 100%;" id="copyBriefBtn">
+              Generate &amp; Copy CSMEDIA Dispatch Brief
+            </button>
+          </div>
+        </div>
+
+        <!-- Auto-Generated Receipt -->
+        <div class="receipt-card" id="receiptCard" aria-live="polite">
+          <div class="receipt-top">
+            <div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 4px;">CSMEDIA Auto-Receipt</h3>
+              <div class="receipt-meta">
+                Receipt ID: <strong id="receiptId">CSM-000000</strong> &bull; Issued: <span id="receiptDate">-</span>
+              </div>
+            </div>
+            <div class="receipt-meta" style="text-align: right;">
+              Upload Email: <strong id="receiptUploadEmail">avanroyan@gmail.com</strong><br/>
+              Priority: <span id="receiptQueue">Standard Queue (24h)</span>
+            </div>
+          </div>
+
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th>Service Module</th>
+                <th>Qty</th>
+                <th>Unit Rate</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="receiptItems"></tbody>
+          </table>
+
+          <div class="receipt-footer-row">
+            <div class="receipt-meta">
+              Client Contact: <span id="receiptContact">Not provided</span> &bull;
+              RAW Folder: <span id="receiptFolder">Not provided</span><br/>
+              Specs: <span id="receiptSpecs">Standard CSMEDIA profile</span>
+            </div>
+            <div style="text-align: right;">
+              <div class="receipt-meta">Total Estimate</div>
+              <strong style="font-size: 1.45rem; color: var(--accent);" id="receiptTotal">$36.75</strong>
+            </div>
+          </div>
+
+          <div class="receipt-actions" style="margin-top: 18px;">
+            <button type="button" class="btn btn-outline" id="printReceiptBtn">Print / Save PDF Receipt</button>
+            <button type="button" class="btn btn-outline" id="downloadReceiptBtn">Download Receipt (.txt)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 CSMEDIA &bull; High-Speed Real Estate Post-Production Studio.
+    </div>
+  </footer>
+
+  <script>
+    const UPLOAD_EMAIL = "avanroyan@gmail.com";
+    const uploadEmailEl = document.getElementById("uploadEmail");
+    uploadEmailEl.value = UPLOAD_EMAIL;
+
+    // Before/After Slider Logic
+    const slider = document.getElementById("compareSlider");
+    const rawLayer = document.getElementById("rawLayer");
+    const divider = document.getElementById("divider");
+
+    slider.addEventListener("input", (e) => {
+      const val = e.target.value;
+      rawLayer.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      divider.style.left = `${val}%`;
+    });
+
+    // Live Estimator & Auto-Receipt Logic
+    const inputs = [
+      "qtyHdr",
+      "qtyDusk",
+      "qtyStage",
+      "qtyClean",
+      "prioritySelect",
+      "clientContact",
+      "folderUrl",
+      "notesInput"
+    ];
+    const totalDisplay = document.getElementById("totalDisplay");
+    let currentReceiptText = "";
+    let currentReceiptId = "";
+
+    function makeReceiptId() {
+      const now = new Date();
+      const stamp = now.getTime().toString().slice(-6);
+      return `CSM-${stamp}`;
+    }
+
+    function calculateTotal() {
+      const hdr = Math.max(0, Number(document.getElementById("qtyHdr").value) || 0);
+      const dusk = Math.max(0, Number(document.getElementById("qtyDusk").value) || 0);
+      const stage = Math.max(0, Number(document.getElementById("qtyStage").value) || 0);
+      const clean = Math.max(0, Number(document.getElementById("qtyClean").value) || 0);
+      const mult = Number(document.getElementById("prioritySelect").value) || 1;
+
+      const baseTotal = hdr * 0.65 + dusk * 1.5 + stage * 12.0 + clean * 2.0;
+      const total = baseTotal * mult;
+      totalDisplay.textContent = `$${total.toFixed(2)}`;
+      return { hdr, dusk, stage, clean, mult, baseTotal, total };
+    }
+
+    function generateReceipt(refreshId = false) {
+      uploadEmailEl.value = UPLOAD_EMAIL;
+      const { hdr, dusk, stage, clean, mult, total } = calculateTotal();
+      const contact = document.getElementById("clientContact").value.trim() || "Not provided";
+      const folder = document.getElementById("folderUrl").value.trim() || "Not provided";
+      const notes = document.getElementById("notesInput").value.trim() || "Standard CSMEDIA profile";
+      const queue = mult > 1 ? "Priority Rush (12h) — +25%" : "Standard Queue (24h) — 1.0x";
+
+      if (refreshId || !currentReceiptId) {
+        currentReceiptId = makeReceiptId();
+      }
+
+      const issuedAt = new Date().toLocaleString();
+      const lineItems = [
+        { name: "HDR Exposure Blending", qty: hdr, rate: 0.65 },
+        { name: "Day-to-Dusk Twilight", qty: dusk, rate: 1.50 },
+        { name: "3D Virtual Staging", qty: stage, rate: 12.00 },
+        { name: "Object & Clutter Removal", qty: clean, rate: 2.00 }
+      ];
+
+      const tbody = document.getElementById("receiptItems");
+      tbody.innerHTML = lineItems
+        .map((item) => {
+          const lineSub = item.qty * item.rate * mult;
+          return `
+            <tr>
+              <td>${item.name}</td>
+              <td>${item.qty}</td>
+              <td>$${item.rate.toFixed(2)}</td>
+              <td>$${lineSub.toFixed(2)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("receiptId").textContent = currentReceiptId;
+      document.getElementById("receiptDate").textContent = issuedAt;
+      document.getElementById("receiptUploadEmail").textContent = UPLOAD_EMAIL;
+      document.getElementById("receiptQueue").textContent = queue;
+      document.getElementById("receiptContact").textContent = contact;
+      document.getElementById("receiptFolder").textContent = folder;
+      document.getElementById("receiptSpecs").textContent = notes;
+      document.getElementById("receiptTotal").textContent = `$${total.toFixed(2)}`;
+
+      currentReceiptText = [
+        "==========================================",
+        "          CSMEDIA AUTO-RECEIPT            ",
+        "==========================================",
+        `Receipt ID:   ${currentReceiptId}`,
+        `Issued:       ${issuedAt}`,
+        `Upload Email: ${UPLOAD_EMAIL}`,
+        `Priority:     ${queue}`,
+        `Client:       ${contact}`,
+        `RAW Folder:   ${folder}`,
+        "------------------------------------------",
+        `HDR Blending (${hdr} x $0.65):    $${(hdr * 0.65 * mult).toFixed(2)}`,
+        `Day-to-Dusk (${dusk} x $1.50):    $${(dusk * 1.5 * mult).toFixed(2)}`,
+        `3D Staging (${stage} x $12.00):   $${(stage * 12.0 * mult).toFixed(2)}`,
+        `Clutter Rem (${clean} x $2.00):    $${(clean * 2.0 * mult).toFixed(2)}`,
+        "------------------------------------------",
+        `ESTIMATED TOTAL: $${total.toFixed(2)}`,
+        `Specs: ${notes}`,
+        "=========================================="
+      ].join("\n");
+
+      return { hdr, dusk, stage, clean, mult, total, contact, folder, notes, queue };
+    }
+
+    inputs.forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => generateReceipt(false));
+      document.getElementById(id).addEventListener("change", () => generateReceipt(false));
+    });
+    generateReceipt(true);
+
+    // Copy Dispatch Brief + Refresh Auto-Receipt
+    document.getElementById("copyBriefBtn").addEventListener("click", () => {
+      const { hdr, dusk, stage, clean, total, contact, folder, notes, queue } = generateReceipt(true);
+
+      const brief = [
+        "=== CSMEDIA POST-PRODUCTION DISPATCH ===",
+        `Receipt ID: ${currentReceiptId}`,
+        `Upload Email: ${UPLOAD_EMAIL}`,
+        `Queue: ${queue}`,
+        `HDR Blending: ${hdr} | Twilight: ${dusk} | 3D Staging: ${stage} | Removal: ${clean}`,
+        `Estimated Total: $${total.toFixed(2)}`,
+        `Contact: ${contact}`,
+        `RAW Folder: ${folder}`,
+        `Specs: ${notes}`
+      ].join("\n");
+
+      navigator.clipboard?.writeText(brief);
+      const btn = document.getElementById("copyBriefBtn");
+      btn.textContent = "Copied Brief & Updated Receipt!";
+      setTimeout(() => {
+        btn.textContent = "Generate & Copy CSMEDIA Dispatch Brief";
+      }, 2500);
+    });
+
+    // Print / Save PDF
+    document.getElementById("printReceiptBtn").addEventListener("click", () => {
+      generateReceipt(false);
+      window.print();
+    });
+
+    // Download .txt Receipt
+    document.getElementById("downloadReceiptBtn").addEventListener("click", () => {
+      generateReceipt(false);
+      const blob = new Blob([currentReceiptText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentReceiptId || "csmedia-receipt"}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
